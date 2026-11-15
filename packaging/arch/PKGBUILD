@@ -8,12 +8,18 @@ url="https://github.com/iupsilon/plasma-applet-sound-cast"
 license=(GPL-3.0-or-later)
 # python and libpulse (pactl) are used by sound-cast-move.
 depends=(sound-cast python plasma-workspace plasma-pa plasma5support libpulse systemd)
-makedepends=(git gettext make)
-source=("git+$url.git#tag=v$pkgver")
-sha256sums=(SKIP)
+makedepends=(gettext)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('55bf176dcbdd590ee86e74c5b81a2031917ed4bba48b6ce4cc3c1fe5d43e704f')
+
+check() {
+  cd "plasma-applet-sound-cast-$pkgver"
+  msgfmt --check -o /dev/null po/*.po
+}
 
 package() {
-  cd plasma-applet-sound-cast
+  cd "plasma-applet-sound-cast-$pkgver"
   make install DESTDIR="$pkgdir" PREFIX=/usr
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

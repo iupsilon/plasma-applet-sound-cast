@@ -1,0 +1,19 @@
+pkgbase = plasma6-applets-sound-cast
+	pkgdesc = Plasma 6 widget for sound-cast: status, device switching and event log
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/iupsilon/plasma-applet-sound-cast
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = gettext
+	depends = sound-cast
+	depends = python
+	depends = plasma-workspace
+	depends = plasma-pa
+	depends = plasma5support
+	depends = libpulse
+	depends = systemd
+	source = plasma6-applets-sound-cast-0.2.0.tar.gz::https://github.com/iupsilon/plasma-applet-sound-cast/archive/v0.2.0.tar.gz
+	sha256sums = 55bf176dcbdd590ee86e74c5b81a2031917ed4bba48b6ce4cc3c1fe5d43e704f
+
+pkgname = plasma6-applets-sound-cast

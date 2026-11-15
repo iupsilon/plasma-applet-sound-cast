@@ -77,6 +77,10 @@ On Arch you can also build the package with the `PKGBUILD` in
 cd packaging/arch && makepkg -si
 ```
 
+The same `PKGBUILD` and its `.SRCINFO` are what the AUR package
+`plasma6-applets-sound-cast` is made of, for AUR helpers:
+`paru -S plasma6-applets-sound-cast` once it is published.
+
 From the [KDE Store](https://store.kde.org/p/2381580/): right-click the panel, **Add or
 Manage Widgets**, **Get New Widgets**, **Download New Plasma Widgets**, and search for
 "sound-cast". This installs the widget for your user only, in English; the packages above
@@ -173,6 +177,15 @@ it also publishes a GitHub release with the packages.
 
 The workflow checks that the tag matches `metadata.json`, builds the packages and
 publishes the release with the notes from the changelog.
+For Arch, once the tag is on GitHub, update the tarball checksum and regenerate
+the `.SRCINFO` (set `pkgrel=1` for a new version):
+
+```sh
+cd packaging/arch && updpkgsums && makepkg --printsrcinfo > .SRCINFO && rm -f plasma6-applets-sound-cast-*.tar.gz
+```
+
+To publish on the AUR, copy `PKGBUILD` and `.SRCINFO` into a clone of
+`ssh://aur@aur.archlinux.org/plasma6-applets-sound-cast.git`, commit and push.
 
 ## License
 
